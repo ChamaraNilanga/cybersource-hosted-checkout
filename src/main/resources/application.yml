@@ -1,0 +1,47 @@
+#app:
+#  cybersource:
+#    merchant-id: onsys_1_1763617149
+#    api-key: 2f3076d6-2cc5-44d2-ae35-670846870623
+#    secret-key: 727a581317cc42cdbb84733f6396dd2df88290dcb0524d0988b618a9fed2affd6c291e69130c4bb681a89c82658564bc4d875ea66bfb4fb785429467125de4948bee45d8a9a64a63b1b4d1d06b9eb0ac629cbacd0072419a930022afacbc499c476d489135bd4b2ca41438913bf807860c2db5e75609492590bac1513889c1e2
+#    environment: apitest.cybersource.com  # Use api.cybersource.com for production
+#    run-environment: cybersource.environment.sandbox  # or cybersource.environment.production
+#    hosted-checkout-url: https://testsecureacceptance.cybersource.com/pay
+#    access-key: 2f3076d6-2cc5-44d2-ae35-670846870623
+#    profile-id: 74D4CD35-70D2-45EA-8CA2-4DFAFDD0EE27
+#    return-url: https://your-public-domain.com/cs/return
+#    silent-post-url: https://localhost:8080/api/v1/cybersource/silent-post
+#    payments-api-base: https://apitest.cybersource.com
+#    api-key-id: 2f3076d6-2cc5-44d2-ae35-670846870623   # for HTTP Signature/Payments
+#    api-secret: 4ALpmMRaI+AeXefO/l+Qw2LiQOBphcPcemmpBhRhWSc=
+
+app:
+  cybersource:
+    hosted-checkout-url: https://testsecureacceptance.cybersource.com/pay
+    access-key: b413910a4a1e3750b3b53efc9cfd3b44
+    profile-id: 74D4CD35-70D2-45EA-8CA2-4DFAFDD0EE27
+    secret-key: 727a581317cc42cdbb84733f6396dd2df88290dcb0524d0988b618a9fed2affd6c291e69130c4bb681a89c82658564bc4d875ea66bfb4fb785429467125de4948bee45d8a9a64a63b1b4d1d06b9eb0ac629cbacd0072419a930022afacbc499c476d489135bd4b2ca41438913bf807860c2db5e75609492590bac1513889c1e2
+    merchant-id: onsys_1_1763617149
+    return-url: https://example.com/cs-return
+    silent-post-url: https://localhost:8080/api/v1/cybersource/silent-post
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: jdbc:postgresql://10.60.2.104:5432/crib
+    username: postgres
+    password: CribD3v@2025
+    hikari:
+      schema: payment-test-service
+      driver-class-name: org.postgresql.Driver
+    # hikari:
+    #   maximum-pool-size: 40
+  jpa:
+    hibernate:
+      ddl-auto: create
+  mvc:
+    format:
+      date: yyyy-MM-dd
